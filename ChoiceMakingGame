@@ -1,0 +1,264 @@
+import tkinter as tk
+from tkinter import messagebox
+
+story_data = {}
+inventory = []
+player_name = ""
+
+
+# Made with help by ChatGPT
+def load_horror_story():
+    global story_data
+    story_data = {
+
+        "start":{"text":"You wake up alone in a dark forest.",
+        "choice1":"Follow a strange sound","choice1_next":"sound",
+        "choice2":"Walk toward distant lights","choice2_next":"town",
+        "item":""},
+
+        "sound":{"text":"You find an abandoned campsite.",
+        "choice1":"Search the tent","choice1_next":"tent",
+        "choice2":"Follow footprints","choice2_next":"footprints",
+        "item":""},
+
+        "tent":{"text":"You find a flashlight.",
+        "choice1":"Explore deeper woods","choice1_next":"deep_forest",
+        "choice2":"Return to the trail","choice2_next":"start",
+        "item":"Flashlight"},
+
+        "footprints":{"text":"Footprints lead to a creepy cabin.",
+        "choice1":"Enter the cabin","choice1_next":"cabin",
+        "choice2":"Hide and watch","choice2_next":"watch_cabin",
+        "item":""},
+
+        "watch_cabin":{"text":"You see a killer dragging a body inside.",
+        "choice1":"Sneak away","choice1_next":"deep_forest",
+        "choice2":"Follow quietly","choice2_next":"cabin",
+        "item":""},
+
+        "cabin":{"text":"Inside the cabin you find a knife on the table.",
+        "choice1":"Take the knife","choice1_next":"attic",
+        "choice2":"Leave quickly","choice2_next":"deep_forest",
+        "item":"Knife"},
+
+        "attic":{"text":"You hear footsteps downstairs.",
+        "choice1":"Hide in attic","choice1_next":"hide",
+        "choice2":"Fight the killer","choice2_next":"fight",
+        "item":""},
+
+        "hide":{"text":"The killer walks past you.",
+        "choice1":"Escape through window","choice1_next":"escape",
+        "choice2":"Stay hidden","choice2_next":"caught",
+        "item":""},
+
+        "fight":{"text":"You attack the killer.",
+        "choice1":"Keep fighting","choice1_next":"escape",
+        "choice2":"Run away","choice2_next":"caught",
+        "item":""},
+
+        "deep_forest":{"text":"You get lost deeper in the woods.",
+        "choice1":"Climb a tree","choice1_next":"tree",
+        "choice2":"Follow a river","choice2_next":"river",
+        "item":""},
+
+        "tree":{"text":"You see a highway far away.",
+        "choice1":"Run toward it","choice1_next":"escape",
+        "choice2":"Climb down","choice2_next":"deep_forest",
+        "item":""},
+
+        "river":{"text":"The river leads to a bridge.",
+        "choice1":"Cross bridge","choice1_next":"escape",
+        "choice2":"Swim river","choice2_next":"caught",
+        "item":""},
+
+        "town":{"text":"You reach a silent town.",
+        "choice1":"Enter a store","choice1_next":"store",
+        "choice2":"Walk the streets","choice2_next":"killer_town",
+        "item":""},
+
+        "store":{"text":"You find batteries and a radio.",
+        "choice1":"Leave town","choice1_next":"escape",
+        "choice2":"Stay longer","choice2_next":"killer_town",
+        "item":"Batteries"},
+
+        "killer_town":{"text":"The killer appears behind you!",
+        "choice1":"Run","choice1_next":"escape",
+        "choice2":"Fight","choice2_next":"caught",
+        "item":""},
+
+        "escape":{"text":"You escape the forest safely!",
+        "choice1":"Restart","choice1_next":"start",
+        "choice2":"Quit","choice2_next":"quit",
+        "item":""},
+
+        "caught":{"text":"The killer catches you.",
+        "choice1":"Restart","choice1_next":"start",
+        "choice2":"Quit","choice2_next":"quit",
+        "item":""}
+    }
+
+
+# Made with help by ChatGPT
+def load_heist_story():
+    global story_data
+    story_data = {
+
+        "start":{"text":"You are planning a huge heist.",
+        "choice1":"Rob a bank","choice1_next":"bank",
+        "choice2":"Rob a museum","choice2_next":"museum",
+        "item":""},
+
+        "bank":{"text":"You enter the bank vault room.",
+        "choice1":"Grab cash","choice1_next":"cash",
+        "choice2":"Hack security","choice2_next":"hack",
+        "item":""},
+
+        "cash":{"text":"You grab bags of money.",
+        "choice1":"Run outside","choice1_next":"chase",
+        "choice2":"Hide inside bank","choice2_next":"caught",
+        "item":"Cash"},
+
+        "hack":{"text":"You disable the alarms.",
+        "choice1":"Steal gold","choice1_next":"gold",
+        "choice2":"Leave quietly","choice2_next":"escape",
+        "item":""},
+
+        "gold":{"text":"You steal gold bars.",
+        "choice1":"Escape through roof","choice1_next":"roof_escape",
+        "choice2":"Run through lobby","choice2_next":"chase",
+        "item":"Gold"},
+
+        "roof_escape":{"text":"You jump to another building.",
+        "choice1":"Climb down ladder","choice1_next":"escape",
+        "choice2":"Run across rooftops","choice2_next":"caught",
+        "item":""},
+
+        "chase":{"text":"Police chase begins!",
+        "choice1":"Drive highway","choice1_next":"highway",
+        "choice2":"Drive through city","choice2_next":"city",
+        "item":""},
+
+        "highway":{"text":"A police roadblock appears.",
+        "choice1":"Crash through","choice1_next":"escape",
+        "choice2":"Turn around","choice2_next":"caught",
+        "item":""},
+
+        "city":{"text":"You lose the police in traffic.",
+        "choice1":"Escape town","choice1_next":"escape",
+        "choice2":"Stop car","choice2_next":"caught",
+        "item":""},
+
+        "museum":{"text":"You sneak into a museum at night.",
+        "choice1":"Steal diamonds","choice1_next":"diamonds",
+        "choice2":"Steal painting","choice2_next":"painting",
+        "item":""},
+
+        "diamonds":{"text":"You grab rare diamonds.",
+        "choice1":"Escape window","choice1_next":"escape",
+        "choice2":"Run main door","choice2_next":"caught",
+        "item":"Diamonds"},
+
+        "painting":{"text":"You steal a priceless painting.",
+        "choice1":"Escape quietly","choice1_next":"escape",
+        "choice2":"Trigger alarm","choice2_next":"caught",
+        "item":"Painting"},
+
+        "escape":{"text":"You escape successfully!",
+        "choice1":"Restart","choice1_next":"start",
+        "choice2":"Quit","choice2_next":"quit",
+        "item":""},
+
+        "caught":{"text":"Police arrest you.",
+        "choice1":"Restart","choice1_next":"start",
+        "choice2":"Quit","choice2_next":"quit",
+        "item":""}
+    }
+
+
+# Made with help by ChatGPT
+def load_zombie_story():
+    global story_data
+    story_data = {
+
+        "start":{"text":"A zombie apocalypse has begun.",
+        "choice1":"Search city","choice1_next":"city",
+        "choice2":"Go countryside","choice2_next":"farm",
+        "item":""},
+
+        "city":{"text":"You reach an abandoned police station.",
+        "choice1":"Search armory","choice1_next":"gun",
+        "choice2":"Climb roof","choice2_next":"roof",
+        "item":""},
+
+        "gun":{"text":"You find a shotgun.",
+        "choice1":"Fight zombies","choice1_next":"battle",
+        "choice2":"Run away","choice2_next":"escape",
+        "item":"Shotgun"},
+
+        "roof":{"text":"You see zombies everywhere.",
+        "choice1":"Jump to next building","choice1_next":"escape",
+        "choice2":"Climb back down","choice2_next":"attack",
+        "item":""},
+
+        "battle":{"text":"You fight through a group of zombies.",
+        "choice1":"Keep fighting","choice1_next":"escape",
+        "choice2":"Run out of ammo","choice2_next":"attack",
+        "item":""},
+
+        "farm":{"text":"You find a farmhouse.",
+        "choice1":"Search house","choice1_next":"food",
+        "choice2":"Hide in barn","choice2_next":"barn",
+        "item":""},
+
+        "food":{"text":"You find food supplies.",
+        "choice1":"Call rescue","choice1_next":"rescue",
+        "choice2":"Travel north","choice2_next":"escape",
+        "item":"Food"},
+
+        "barn":{"text":"Zombies surround the barn.",
+        "choice1":"Fight","choice1_next":"attack",
+        "choice2":"Escape through window","choice2_next":"escape",
+        "item":""},
+
+        "attack":{"text":"Zombies overwhelm you.",
+        "choice1":"Restart","choice1_next":"start",
+        "choice2":"Quit","choice2_next":"quit",
+        "item":""},
+
+        "rescue":{"text":"A helicopter rescues you!",
+        "choice1":"Restart","choice1_next":"start",
+        "choice2":"Quit","choice2_next":"quit",
+        "item":""},
+
+        "escape":{"text":"You survive the apocalypse!",
+        "choice1":"Restart","choice1_next":"start",
+        "choice2":"Quit","choice2_next":"quit",
+        "item":""}
+    }
+
+
+# Made with help by ChatGPT
+def display_story(node_id):
+
+    if node_id == "quit":
+        root.destroy()
+        return
+
+    choice3_btn.pack_forget()
+
+    node = story_data[node_id]
+
+    story_text.delete("1.0", tk.END)
+    story_text.insert(tk.END,node["text"])
+
+    item = node["item"]
+
+    if item and "story" not in item.lower() and item not in inventory:
+        inventory.append(item)
+        update_inventory_display()
+
+    choice1_btn.config(text=node["choice1"],
+                       command=lambda: display_story(node["choice1_next"]))
+
+    choice2_btn.config(text=node["choice2"],
+                       command=lambda: display_story(node["choice2_next"]))
